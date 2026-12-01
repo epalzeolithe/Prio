@@ -1,0 +1,115 @@
+name: Prio
+options:
+  bundleIdPrefix: com.arnaudcapdepon
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: JY24347UPR
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+targets:
+  Prio:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - target: PrioWidgets
+        embed: true
+    postBuildScripts:
+      - name: Numéro de build
+        script: |
+          # Incrémente le numéro de build quand les sources ont changé (voir Scripts/build-number.sh).
+          /bin/sh "${PROJECT_DIR}/Scripts/build-number.sh"
+        basedOnDependencyAnalysis: false
+    info:
+      path: Config/Prio-Info.plist
+      properties:
+        CFBundleDisplayName: Prio
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.productivity
+        ITSAppUsesNonExemptEncryption: false
+        KeychainGroup: "$(AppIdentifierPrefix)com.arnaudcapdepon.Prio"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocalNetworkUsageDescription: "Prio partage vos tâches sur votre réseau local lorsque le serveur est activé."
+        NSBonjourServices: ["_prio._tcp"]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.arnaudcapdepon.Prio
+            CFBundleURLSchemes: [prio]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.arnaudcapdepon.Prio
+        PRODUCT_NAME: Prio
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Prio-macOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/Prio-iOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+  PrioWidgets:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - Widgets
+      - path: Shared
+        excludes: []
+    postBuildScripts:
+      - name: Numéro de build
+        script: |
+          # Incrémente le numéro de build quand les sources ont changé (voir Scripts/build-number.sh).
+          /bin/sh "${PROJECT_DIR}/Scripts/build-number.sh"
+        basedOnDependencyAnalysis: false
+    info:
+      path: Config/Widgets-Info.plist
+      properties:
+        CFBundleDisplayName: Prio
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        KeychainGroup: "$(AppIdentifierPrefix)com.arnaudcapdepon.Prio"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.arnaudcapdepon.Prio.Widgets
+        PRODUCT_NAME: PrioWidgets
+        SKIP_INSTALL: YES
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Config/Widgets-macOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphone*]": Config/Widgets-iOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+  PrioTests:
+    type: bundle.unit-test
+    supportedDestinations: [iOS, macOS]
+    sources: [Tests]
+    dependencies:
+      - target: Prio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.arnaudcapdepon.Prio.Tests
+        GENERATE_INFOPLIST_FILE: YES
+        "TEST_HOST[sdk=macosx*]": "$(BUILT_PRODUCTS_DIR)/Prio.app/Contents/MacOS/Prio"
+        "TEST_HOST[sdk=iphone*]": "$(BUILT_PRODUCTS_DIR)/Prio.app/Prio"
+        "BUNDLE_LOADER[sdk=macosx*]": "$(TEST_HOST)"
+        "BUNDLE_LOADER[sdk=iphone*]": "$(TEST_HOST)"
+schemes:
+  Prio:
+    build:
+      targets:
+        Prio: all
+    run:
+      config: Debug
+    test:
+      targets: [PrioTests]

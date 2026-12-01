@@ -1,0 +1,806 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A24AC42C84E1FC46E25DB27 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F4138175F31837FE5006AB /* Theme.swift */; };
+		1385891254F29BE8B95BF9F7 /* DemoBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9E29E00DF7D0289AD0562AF /* DemoBackend.swift */; };
+		1CA32C600EDC1A8AA125E62F /* TaskDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B544B2929879177FA886293A /* TaskDetailView.swift */; };
+		2872803A17D5C93ED7415E08 /* PrioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219606AEA1EB2D1AF71EBCC3 /* PrioApp.swift */; };
+		2F932DC3047750AEB44500AD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F2C1BB03F3C658925E83C2 /* RootView.swift */; };
+		3182E5499E426F08C9A2C912 /* Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E921EB66962DB43B17310FCA /* Auth.swift */; };
+		3BEA4EE437AF6A1AAB00A35B /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506C9D04D8B057CB3ED64BC8 /* TaskStore.swift */; };
+		417E57E6EDB4CE5C40F4635B /* GraphBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26DBDD42BA798719DAF945D6 /* GraphBackend.swift */; };
+		466978F4EECD35D8ABE67054 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E763C7FDCDA43D393609335 /* Models.swift */; };
+		46FB5C07AD822F0E0A984C29 /* LocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81E7C391A0A0A073E46ED07 /* LocalServer.swift */; };
+		6A91084857DA5FB82811D2C2 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0085C36E832FF291E42F66 /* Shared.swift */; };
+		6B3EA1FAEDF15986D0E6DAEE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDBC006ADA1789C4EAFB3A65 /* Assets.xcassets */; };
+		6F5099B71A84EC2386B91DE7 /* PrioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		79DD994CF890E83E1B2150BC /* QuickAddParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */; };
+		7EDC6E9BAA36D8C5D062C38A /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EA4AB26B27CA69E614FCF0 /* Backend.swift */; };
+		8597CAC69BFECFA8FFEB34CB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B77A5D6CBD383ACE73AA1EF /* SettingsView.swift */; };
+		8B2A752CB7580E4E35BC2E03 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F4138175F31837FE5006AB /* Theme.swift */; };
+		8B4554D352A95FA612494F28 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0085C36E832FF291E42F66 /* Shared.swift */; };
+		920008B3720A35FD5D7E1BC5 /* QuickAddBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4CDBD7014A5ED1025D89305 /* QuickAddBar.swift */; };
+		96D405073259417D2EBEB733 /* WebSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF149E543540996B7AA7A60 /* WebSignIn.swift */; };
+		9C1BCA8CF85E2B035E77CDEC /* ServerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22FA034F6C6529B31C6638F6 /* ServerSettings.swift */; };
+		9E57FEDA86A245C32F3CE7E0 /* TaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2413D5527EBE888FA62077E /* TaskRow.swift */; };
+		A3F22881BF1ADEB4ED388C9A /* PrioIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E1FCD6991258C7126A8466 /* PrioIntents.swift */; };
+		A57AB43BDBC4A55CA113A927 /* PrioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD338D99F2D3E6CAB06E8B6 /* PrioTests.swift */; };
+		A969041040EEB78281C90D4E /* QuickActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D3EFED1C9220FC276D4105 /* QuickActions.swift */; };
+		CB09F6C83E7841D581795375 /* PrioWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */; };
+		CBFA5C5A962973D734826EFC /* GraphBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26DBDD42BA798719DAF945D6 /* GraphBackend.swift */; };
+		D4F1566AD4B90AF87770308F /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80ED56C4D28A311959D38C7 /* MenuBarView.swift */; };
+		E0D20AA85C73F40504563356 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E763C7FDCDA43D393609335 /* Models.swift */; };
+		E3009EDCFD422DDE1D498B8F /* TaskEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 486B1BEDC910B7A05C7E259C /* TaskEntity.swift */; };
+		E3544D6FC6F128AB282F66CB /* WebUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DEA695DF18DFB1CB3C924D1 /* WebUI.swift */; };
+		EC790D6EBF83AEC319EE6B09 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D90B7886A0B4C5D9D9F02E4B /* OnboardingView.swift */; };
+		EE0CF20069A72B8271CEB7E3 /* QuickActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D3EFED1C9220FC276D4105 /* QuickActions.swift */; };
+		EE12920D117614C30F75EBA3 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1705E34D08182F1DC1868372 /* Components.swift */; };
+		EED6F516BAEE541913FDA188 /* Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E921EB66962DB43B17310FCA /* Auth.swift */; };
+		F1675DE7F28F83301D73E005 /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EA4AB26B27CA69E614FCF0 /* Backend.swift */; };
+		F6E5793FD24F06DEDB51A1FE /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A553206922CADAF9E2A1B30F /* TaskListView.swift */; };
+		F9846E929010655E494DACE4 /* Selection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47B29934BBE9431331AC5578 /* Selection.swift */; };
+		FB3586A2EF0E30716C1ECA7D /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68A74A7B528E1AAC5EE37A30 /* SidebarView.swift */; };
+		FCF4DB5FCD1E661033E377B7 /* QuickAddParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		451548B02B036D64A99759EC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B9C969312E122BC8957605E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 355102FBDE6C3A244838EC61;
+			remoteInfo = Prio;
+		};
+		91A20D6B29B3C78695462C34 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B9C969312E122BC8957605E3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C209DF69C028254C9A26E7CC;
+			remoteInfo = PrioWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		638D74E1D1837DF15D89615C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				6F5099B71A84EC2386B91DE7 /* PrioWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01F2C1BB03F3C658925E83C2 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		07CAE303CE509A71D939D5EB /* Prio.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Prio.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1705E34D08182F1DC1868372 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		219606AEA1EB2D1AF71EBCC3 /* PrioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioApp.swift; sourceTree = "<group>"; };
+		22FA034F6C6529B31C6638F6 /* ServerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettings.swift; sourceTree = "<group>"; };
+		26DBDD42BA798719DAF945D6 /* GraphBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphBackend.swift; sourceTree = "<group>"; };
+		37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3B77A5D6CBD383ACE73AA1EF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		47B29934BBE9431331AC5578 /* Selection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Selection.swift; sourceTree = "<group>"; };
+		486B1BEDC910B7A05C7E259C /* TaskEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEntity.swift; sourceTree = "<group>"; };
+		4DEA695DF18DFB1CB3C924D1 /* WebUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebUI.swift; sourceTree = "<group>"; };
+		4E763C7FDCDA43D393609335 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		506C9D04D8B057CB3ED64BC8 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };
+		5F0085C36E832FF291E42F66 /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		66EA4AB26B27CA69E614FCF0 /* Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
+		68A74A7B528E1AAC5EE37A30 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		79F4138175F31837FE5006AB /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		85E1FCD6991258C7126A8466 /* PrioIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioIntents.swift; sourceTree = "<group>"; };
+		89D3EFED1C9220FC276D4105 /* QuickActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActions.swift; sourceTree = "<group>"; };
+		8BD338D99F2D3E6CAB06E8B6 /* PrioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioTests.swift; sourceTree = "<group>"; };
+		9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioWidgets.swift; sourceTree = "<group>"; };
+		A553206922CADAF9E2A1B30F /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		B544B2929879177FA886293A /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
+		B9E29E00DF7D0289AD0562AF /* DemoBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoBackend.swift; sourceTree = "<group>"; };
+		C4CDBD7014A5ED1025D89305 /* QuickAddBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddBar.swift; sourceTree = "<group>"; };
+		C80ED56C4D28A311959D38C7 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		CDBC006ADA1789C4EAFB3A65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CDF149E543540996B7AA7A60 /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
+		D81E7C391A0A0A073E46ED07 /* LocalServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServer.swift; sourceTree = "<group>"; };
+		D90B7886A0B4C5D9D9F02E4B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		D9C8A9B810CCDF5C081C2727 /* PrioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PrioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E921EB66962DB43B17310FCA /* Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auth.swift; sourceTree = "<group>"; };
+		F2413D5527EBE888FA62077E /* TaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRow.swift; sourceTree = "<group>"; };
+		FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddParser.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		10F7BCA93623A52C8F7365EC = {
+			isa = PBXGroup;
+			children = (
+				EF38248E224410F94C00AEA6 /* App */,
+				86B0A5C74B8E6E2509E328C3 /* Shared */,
+				F8C44C9543CD1B91B4488492 /* Tests */,
+				2455585F6287F00EECC1B9F1 /* Widgets */,
+				F5875CA511095447F5BFA004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		136895C83324F9C102FA2B10 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				CDBC006ADA1789C4EAFB3A65 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2455585F6287F00EECC1B9F1 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		7CC7417A967FAE1808FEEB67 /* Server */ = {
+			isa = PBXGroup;
+			children = (
+				D81E7C391A0A0A073E46ED07 /* LocalServer.swift */,
+				4DEA695DF18DFB1CB3C924D1 /* WebUI.swift */,
+			);
+			path = Server;
+			sourceTree = "<group>";
+		};
+		86B0A5C74B8E6E2509E328C3 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E921EB66962DB43B17310FCA /* Auth.swift */,
+				66EA4AB26B27CA69E614FCF0 /* Backend.swift */,
+				26DBDD42BA798719DAF945D6 /* GraphBackend.swift */,
+				4E763C7FDCDA43D393609335 /* Models.swift */,
+				89D3EFED1C9220FC276D4105 /* QuickActions.swift */,
+				FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */,
+				5F0085C36E832FF291E42F66 /* Shared.swift */,
+				79F4138175F31837FE5006AB /* Theme.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		8C71D503BA1E54C6928C1ADE /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				47B29934BBE9431331AC5578 /* Selection.swift */,
+				506C9D04D8B057CB3ED64BC8 /* TaskStore.swift */,
+				CDF149E543540996B7AA7A60 /* WebSignIn.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		8E0E840346B197090E77712B /* Backend */ = {
+			isa = PBXGroup;
+			children = (
+				B9E29E00DF7D0289AD0562AF /* DemoBackend.swift */,
+			);
+			path = Backend;
+			sourceTree = "<group>";
+		};
+		AD66C6E5A09DAB1169579E3C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1705E34D08182F1DC1868372 /* Components.swift */,
+				C80ED56C4D28A311959D38C7 /* MenuBarView.swift */,
+				D90B7886A0B4C5D9D9F02E4B /* OnboardingView.swift */,
+				C4CDBD7014A5ED1025D89305 /* QuickAddBar.swift */,
+				01F2C1BB03F3C658925E83C2 /* RootView.swift */,
+				22FA034F6C6529B31C6638F6 /* ServerSettings.swift */,
+				3B77A5D6CBD383ACE73AA1EF /* SettingsView.swift */,
+				68A74A7B528E1AAC5EE37A30 /* SidebarView.swift */,
+				B544B2929879177FA886293A /* TaskDetailView.swift */,
+				A553206922CADAF9E2A1B30F /* TaskListView.swift */,
+				F2413D5527EBE888FA62077E /* TaskRow.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C582D45624E670B5FBC65231 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				85E1FCD6991258C7126A8466 /* PrioIntents.swift */,
+				486B1BEDC910B7A05C7E259C /* TaskEntity.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		EF38248E224410F94C00AEA6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				219606AEA1EB2D1AF71EBCC3 /* PrioApp.swift */,
+				8E0E840346B197090E77712B /* Backend */,
+				C582D45624E670B5FBC65231 /* Intents */,
+				136895C83324F9C102FA2B10 /* Resources */,
+				7CC7417A967FAE1808FEEB67 /* Server */,
+				8C71D503BA1E54C6928C1ADE /* Store */,
+				AD66C6E5A09DAB1169579E3C /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F5875CA511095447F5BFA004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				07CAE303CE509A71D939D5EB /* Prio.app */,
+				D9C8A9B810CCDF5C081C2727 /* PrioTests.xctest */,
+				37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F8C44C9543CD1B91B4488492 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				8BD338D99F2D3E6CAB06E8B6 /* PrioTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		355102FBDE6C3A244838EC61 /* Prio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 20F51114CD0A92D46F055443 /* Build configuration list for PBXNativeTarget "Prio" */;
+			buildPhases = (
+				C9D89DF1D1EC920524787ADE /* Sources */,
+				398FCCD2A4337219661B6D2A /* Resources */,
+				638D74E1D1837DF15D89615C /* Embed Foundation Extensions */,
+				8D65ED19BC54F266A970ADFF /* Numéro de build */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				50252D1FBF8B8043047DA4D4 /* PBXTargetDependency */,
+			);
+			name = Prio;
+			packageProductDependencies = (
+			);
+			productName = Prio;
+			productReference = 07CAE303CE509A71D939D5EB /* Prio.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3D0C09F1D835E2EE276A228E /* PrioTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B0581157B8BB9FE073228AD /* Build configuration list for PBXNativeTarget "PrioTests" */;
+			buildPhases = (
+				EDBBA02FF9A55008D4B602A9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B03F722E5D5E773FA892091A /* PBXTargetDependency */,
+			);
+			name = PrioTests;
+			packageProductDependencies = (
+			);
+			productName = PrioTests;
+			productReference = D9C8A9B810CCDF5C081C2727 /* PrioTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C209DF69C028254C9A26E7CC /* PrioWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B61A838CD61EB2E6699318 /* Build configuration list for PBXNativeTarget "PrioWidgets" */;
+			buildPhases = (
+				CE397663A4AE3B4450604EF1 /* Sources */,
+				72AF791FAB9473CE8ADF9F68 /* Numéro de build */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrioWidgets;
+			packageProductDependencies = (
+			);
+			productName = PrioWidgets;
+			productReference = 37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B9C969312E122BC8957605E3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					355102FBDE6C3A244838EC61 = {
+						DevelopmentTeam = JY24347UPR;
+						ProvisioningStyle = Automatic;
+					};
+					3D0C09F1D835E2EE276A228E = {
+						DevelopmentTeam = JY24347UPR;
+						ProvisioningStyle = Automatic;
+					};
+					C209DF69C028254C9A26E7CC = {
+						DevelopmentTeam = JY24347UPR;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5D1826472A85F931A7A9CB32 /* Build configuration list for PBXProject "Prio" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 10F7BCA93623A52C8F7365EC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F5875CA511095447F5BFA004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				355102FBDE6C3A244838EC61 /* Prio */,
+				C209DF69C028254C9A26E7CC /* PrioWidgets */,
+				3D0C09F1D835E2EE276A228E /* PrioTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		398FCCD2A4337219661B6D2A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B3EA1FAEDF15986D0E6DAEE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		72AF791FAB9473CE8ADF9F68 /* Numéro de build */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Numéro de build";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Incrémente le numéro de build quand les sources ont changé (voir Scripts/build-number.sh).\n/bin/sh \"${PROJECT_DIR}/Scripts/build-number.sh\"\n";
+		};
+		8D65ED19BC54F266A970ADFF /* Numéro de build */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Numéro de build";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Incrémente le numéro de build quand les sources ont changé (voir Scripts/build-number.sh).\n/bin/sh \"${PROJECT_DIR}/Scripts/build-number.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C9D89DF1D1EC920524787ADE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3182E5499E426F08C9A2C912 /* Auth.swift in Sources */,
+				F1675DE7F28F83301D73E005 /* Backend.swift in Sources */,
+				EE12920D117614C30F75EBA3 /* Components.swift in Sources */,
+				1385891254F29BE8B95BF9F7 /* DemoBackend.swift in Sources */,
+				CBFA5C5A962973D734826EFC /* GraphBackend.swift in Sources */,
+				46FB5C07AD822F0E0A984C29 /* LocalServer.swift in Sources */,
+				D4F1566AD4B90AF87770308F /* MenuBarView.swift in Sources */,
+				466978F4EECD35D8ABE67054 /* Models.swift in Sources */,
+				EC790D6EBF83AEC319EE6B09 /* OnboardingView.swift in Sources */,
+				2872803A17D5C93ED7415E08 /* PrioApp.swift in Sources */,
+				A3F22881BF1ADEB4ED388C9A /* PrioIntents.swift in Sources */,
+				A969041040EEB78281C90D4E /* QuickActions.swift in Sources */,
+				920008B3720A35FD5D7E1BC5 /* QuickAddBar.swift in Sources */,
+				FCF4DB5FCD1E661033E377B7 /* QuickAddParser.swift in Sources */,
+				2F932DC3047750AEB44500AD /* RootView.swift in Sources */,
+				F9846E929010655E494DACE4 /* Selection.swift in Sources */,
+				9C1BCA8CF85E2B035E77CDEC /* ServerSettings.swift in Sources */,
+				8597CAC69BFECFA8FFEB34CB /* SettingsView.swift in Sources */,
+				6A91084857DA5FB82811D2C2 /* Shared.swift in Sources */,
+				FB3586A2EF0E30716C1ECA7D /* SidebarView.swift in Sources */,
+				1CA32C600EDC1A8AA125E62F /* TaskDetailView.swift in Sources */,
+				E3009EDCFD422DDE1D498B8F /* TaskEntity.swift in Sources */,
+				F6E5793FD24F06DEDB51A1FE /* TaskListView.swift in Sources */,
+				9E57FEDA86A245C32F3CE7E0 /* TaskRow.swift in Sources */,
+				3BEA4EE437AF6A1AAB00A35B /* TaskStore.swift in Sources */,
+				0A24AC42C84E1FC46E25DB27 /* Theme.swift in Sources */,
+				96D405073259417D2EBEB733 /* WebSignIn.swift in Sources */,
+				E3544D6FC6F128AB282F66CB /* WebUI.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE397663A4AE3B4450604EF1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EED6F516BAEE541913FDA188 /* Auth.swift in Sources */,
+				7EDC6E9BAA36D8C5D062C38A /* Backend.swift in Sources */,
+				417E57E6EDB4CE5C40F4635B /* GraphBackend.swift in Sources */,
+				E0D20AA85C73F40504563356 /* Models.swift in Sources */,
+				CB09F6C83E7841D581795375 /* PrioWidgets.swift in Sources */,
+				EE0CF20069A72B8271CEB7E3 /* QuickActions.swift in Sources */,
+				79DD994CF890E83E1B2150BC /* QuickAddParser.swift in Sources */,
+				8B4554D352A95FA612494F28 /* Shared.swift in Sources */,
+				8B2A752CB7580E4E35BC2E03 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EDBBA02FF9A55008D4B602A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A57AB43BDBC4A55CA113A927 /* PrioTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		50252D1FBF8B8043047DA4D4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C209DF69C028254C9A26E7CC /* PrioWidgets */;
+			targetProxy = 91A20D6B29B3C78695462C34 /* PBXContainerItemProxy */;
+		};
+		B03F722E5D5E773FA892091A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 355102FBDE6C3A244838EC61 /* Prio */;
+			targetProxy = 451548B02B036D64A99759EC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		346544D19F797BCC2C6183CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = JY24347UPR;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		401D6C4BAE68906EB2544A11 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Config/Widgets-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/Widgets-macOS.entitlements";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio.Widgets;
+				PRODUCT_NAME = PrioWidgets;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		79DE1AFDE178DA824728C860 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"BUNDLE_LOADER[sdk=iphone*]" = "$(TEST_HOST)";
+				"BUNDLE_LOADER[sdk=macosx*]" = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio.Tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Prio.app/Prio";
+				"TEST_HOST[sdk=iphone*]" = "$(BUILT_PRODUCTS_DIR)/Prio.app/Prio";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/Prio.app/Contents/MacOS/Prio";
+			};
+			name = Release;
+		};
+		7CE0303A78D3D7339D3B2B4A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Config/Prio-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/Prio-macOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Config/Prio-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio;
+				PRODUCT_NAME = Prio;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8EBC3024A49644D23D8857AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Config/Prio-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/Prio-macOS.entitlements";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Config/Prio-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio;
+				PRODUCT_NAME = Prio;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BC63568C449827AE68052965 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"BUNDLE_LOADER[sdk=iphone*]" = "$(TEST_HOST)";
+				"BUNDLE_LOADER[sdk=macosx*]" = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio.Tests;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Prio.app/Prio";
+				"TEST_HOST[sdk=iphone*]" = "$(BUILT_PRODUCTS_DIR)/Prio.app/Prio";
+				"TEST_HOST[sdk=macosx*]" = "$(BUILT_PRODUCTS_DIR)/Prio.app/Contents/MacOS/Prio";
+			};
+			name = Debug;
+		};
+		D5556CF532F0C86184171D60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = JY24347UPR;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		FA36113621996062A2EB5E35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Config/Widgets-iOS.entitlements";
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = "Config/Widgets-macOS.entitlements";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "Config/Widgets-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.arnaudcapdepon.Prio.Widgets;
+				PRODUCT_NAME = PrioWidgets;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		20F51114CD0A92D46F055443 /* Build configuration list for PBXNativeTarget "Prio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8EBC3024A49644D23D8857AE /* Debug */,
+				7CE0303A78D3D7339D3B2B4A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5B0581157B8BB9FE073228AD /* Build configuration list for PBXNativeTarget "PrioTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC63568C449827AE68052965 /* Debug */,
+				79DE1AFDE178DA824728C860 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5D1826472A85F931A7A9CB32 /* Build configuration list for PBXProject "Prio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				346544D19F797BCC2C6183CD /* Debug */,
+				D5556CF532F0C86184171D60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F2B61A838CD61EB2E6699318 /* Build configuration list for PBXNativeTarget "PrioWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA36113621996062A2EB5E35 /* Debug */,
+				401D6C4BAE68906EB2544A11 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B9C969312E122BC8957605E3 /* Project object */;
+}
