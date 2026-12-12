@@ -48,7 +48,10 @@ struct FavoritesProvider: TimelineProvider {
         completion(context.isPreview ? placeholder(in: context) : makeEntry(favoritesOnly: true))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PrioEntry>) -> Void) {
-        completion(makeTimeline(makeEntry(favoritesOnly: true)))
+        Task {
+            await SnapshotRefresher.shared.refresh()
+            completion(makeTimeline(makeEntry(favoritesOnly: true)))
+        }
     }
 }
 
@@ -58,7 +61,8 @@ struct PriorityProvider: AppIntentTimelineProvider {
         context.isPreview ? placeholder(in: context) : makeEntry(favoritesOnly: false, level: configuration.level)
     }
     func timeline(for configuration: PriorityWidgetIntent, in context: Context) async -> Timeline<PrioEntry> {
-        makeTimeline(makeEntry(favoritesOnly: false, level: configuration.level))
+        await SnapshotRefresher.shared.refresh()
+        return makeTimeline(makeEntry(favoritesOnly: false, level: configuration.level))
     }
 }
 
@@ -72,13 +76,12 @@ struct TaskWidgetView: View {
     let tint: Color
     let url: String
 
-    private var limit: Int {
+    private var maxRows: Int {
         switch family {
-        case .systemSmall: return 3
-        case .systemMedium: return 4
-        case .systemLarge: return 9
-        case .systemExtraLarge: return 12
-        default: return 3
+        case .systemSmall: return 8
+        case .systemMedium: return 6
+        case .systemLarge: return 12
+        default: return 14
         }
     }
 
@@ -100,13 +103,25 @@ struct TaskWidgetView: View {
 
     // MARK: Écran d'accueil / CarPlay
 
-    private var home: some View {
-        VStack(alignment: .leading, spacing: family == .systemSmall ? 6 : 8) {
+    @ViewBuilder private var home: some View {
+        if PadTaskList.isPad {
+            // Favoris en bleu : du blanc sur jaune serait illisible.
+            let favorites = url.hasSuffix("favorites")
+            PadTaskList(family: family, title: title, symbol: symbol, tint: favorites ? .blue : tint,
+                        addURL: url.replacingOccurrences(of: "prio://smart/", with: "prio://add/"),
+                        tasks: entry.tasks, signedIn: entry.signedIn, emptyText: "Rien d'urgent", showsPriority: true)
+        } else {
+            compact
+        }
+    }
+
+    private var compact: some View {
+        VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: symbol).foregroundStyle(tint).font(.system(size: family == .systemSmall ? 15 : 17, weight: .bold))
-                Text(title).font(.system(size: family == .systemSmall ? 15 : 17, weight: .bold, design: .rounded))
+                Image(systemName: symbol).foregroundStyle(tint).font(.system(size: family == .systemSmall ? 13 : 14, weight: .bold))
+                Text(title).font(.system(size: family == .systemSmall ? 13 : 14, weight: .bold, design: .rounded))
                 Spacer(minLength: 0)
-                Text("\(entry.tasks.count)").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(tint)
+                Text("\(entry.tasks.count)").font(.system(size: 13, weight: .heavy, design: .rounded)).foregroundStyle(tint)
             }
             if !entry.signedIn {
                 Spacer(); Text("Ouvrez Prio pour vous connecter.").font(.footnote).foregroundStyle(.secondary); Spacer()
@@ -115,35 +130,54 @@ struct TaskWidgetView: View {
                 Label("Rien d'urgent", systemImage: "checkmark.seal.fill").font(.system(.callout, design: .rounded).weight(.semibold)).foregroundStyle(.secondary)
                 Spacer()
             } else {
-                ForEach(entry.tasks.prefix(limit)) { row($0) }
-                if entry.tasks.count > limit {
-                    Text("+\(entry.tasks.count - limit) autres").font(.caption2.weight(.medium)).foregroundStyle(.secondary)
+                // Autant de tâches que la taille réelle du widget le permet.
+                ViewThatFits(in: .vertical) {
+                    ForEach(Array(stride(from: maxRows, through: 1, by: -1)), id: \.self) { list($0) }
                 }
-                Spacer(minLength: 0)
+                .frame(maxHeight: .infinity, alignment: .top)
+            }
+        }
+    }
+
+    private func list(_ limit: Int) -> some View {
+        VStack(alignment: .leading, spacing: family == .systemSmall ? 3 : 4) {
+            ForEach(entry.tasks.prefix(limit)) { row($0) }
+            if entry.tasks.count > limit {
+                Text("+\(entry.tasks.count - limit) autres").font(.system(size: 10, weight: .medium)).foregroundStyle(.secondary)
             }
         }
     }
 
     private func row(_ t: WidgetTask) -> some View {
-        HStack(spacing: 7) {
+        HStack(spacing: 2) {
             Button(intent: CompleteTaskIntent(taskID: t.id, listID: t.listID)) {
-                Circle().strokeBorder(t.priorityValue.color, lineWidth: 2).frame(width: family == .systemSmall ? 17 : 20, height: family == .systemSmall ? 17 : 20)
+                Circle().strokeBorder(t.priorityValue.color, lineWidth: 1.5).frame(width: family == .systemSmall ? 12 : 15, height: family == .systemSmall ? 12 : 15)
+                    .frame(width: family == .systemSmall ? 17 : 22, height: family == .systemSmall ? 16 : 22, alignment: .leading)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 4) {
-                    if let p = t.priorityValue {
-                        Text(p.label).font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(.white)
-                            .padding(.horizontal, 4).background(p.color, in: Capsule())
+            OpenTaskArea(taskID: t.id, small: family == .systemSmall) {
+                HStack(spacing: 7) {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(spacing: 4) {
+                        if family != .systemSmall, let p = t.priorityValue {
+                            Text(p.label).font(.system(size: 9, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                                .padding(.horizontal, 4).background(p.color, in: Capsule())
+                        }
+                        Text(t.title).font(.system(size: family == .systemSmall ? 11 : 12, weight: .medium, design: .rounded)).lineLimit(1)
                     }
-                    Text(t.title).font(.system(size: family == .systemSmall ? 14 : 15, weight: .semibold, design: .rounded)).lineLimit(1)
+                    if family != .systemSmall && family != .systemMedium, let d = t.due {
+                        Text(Theme.dueText(d)).font(.system(size: 10)).foregroundStyle(t.isOverdue ? .red : .secondary)
+                    }
                 }
-                if family != .systemSmall, let d = t.due {
-                    Text(Theme.dueText(d)).font(.caption2).foregroundStyle(t.isOverdue ? .red : .secondary)
+                Spacer(minLength: 0)
+                // Taille moyenne, peu haute : échéance à droite du titre.
+                if family == .systemMedium, let d = t.due {
+                    Text(Theme.dueText(d)).font(.system(size: 10)).foregroundStyle(t.isOverdue ? .red : .secondary).lineLimit(1)
+                }
+                if family != .systemSmall && t.favorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(Theme.favorite) }
                 }
             }
-            Spacer(minLength: 0)
-            if family != .systemSmall && t.favorite { Image(systemName: "star.fill").font(.caption).foregroundStyle(Theme.favorite) }
         }
     }
 
@@ -205,7 +239,7 @@ struct PrioritiesWidget: Widget {
             PrioritiesWidgetContent(entry: entry)
         }
         .configurationDisplayName("Priorités")
-        .description("Vos tâches P1, P2 ou P3. Touchez le rond pour terminer.")
+        .description("Vos tâches P1, P2 ou P3. Le rond termine la tâche, le texte l'ouvre.")
         .familiesPriorities()
     }
 }
@@ -222,6 +256,7 @@ private struct PrioritiesWidgetContent: View {
 @main
 struct PrioWidgetBundle: WidgetBundle {
     var body: some Widget {
+        P1Widget()
         FavoritesWidget()
         PrioritiesWidget()
     }

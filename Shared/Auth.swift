@@ -56,8 +56,13 @@ enum AuthConfig {
     static let scopes = "Tasks.ReadWrite User.Read offline_access"
     static let authority = "https://login.microsoftonline.com/common/oauth2/v2.0"
 
+    static let defaultClientID = "8d4f58c6-e529-4b55-8abf-57cb70ea4278"
+
     static var clientID: String {
-        get { AppGroup.defaults.string(forKey: "clientID") ?? "" }
+        get {
+            let saved = AppGroup.defaults.string(forKey: "clientID") ?? ""
+            return saved.isEmpty ? defaultClientID : saved
+        }
         set { AppGroup.defaults.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "clientID") }
     }
 }

@@ -1,6 +1,7 @@
 name: Prio
 options:
   bundleIdPrefix: com.arnaudcapdepon
+  developmentLanguage: fr   # les phrases Siri (App Shortcuts) sont enregistrées dans cette langue
   createIntermediateGroups: true
   deploymentTarget:
     iOS: "26.0"
@@ -46,6 +47,8 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         NSLocalNetworkUsageDescription: "Prio partage vos tâches sur votre réseau local lorsque le serveur est activé."
         NSBonjourServices: ["_prio._tcp"]
+        NSMicrophoneUsageDescription: "Prio utilise le micro pour dicter vos tâches."
+        NSSpeechRecognitionUsageDescription: "Prio transcrit votre voix pour créer des tâches."
         CFBundleURLTypes:
           - CFBundleURLName: com.arnaudcapdepon.Prio
             CFBundleURLSchemes: [prio]

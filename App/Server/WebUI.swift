@@ -75,7 +75,7 @@ form#add button{background:linear-gradient(135deg,var(--accent),var(--accent2));
 "use strict";
 const $=s=>document.querySelector(s);
 const PC={1:'var(--p1)',2:'var(--p2)',3:'var(--p3)'}, PN={1:'Urgente',2:'Haute',3:'Moyenne'};
-let key=localStorage.getItem('prio.key')||'', S={lists:[],tasks:[]}, sel='smart:today', flt=0, q='';
+let key=localStorage.getItem('prio.key')||'', S={lists:[],tasks:[]}, sel='smart:all', flt=0, q='';
 if(location.hash.startsWith('#key=')){key=decodeURIComponent(location.hash.slice(5));localStorage.setItem('prio.key',key);history.replaceState(null,'',location.pathname)}
 async function api(m,p,b){
   const r=await fetch(p,{method:m,headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
@@ -92,9 +92,9 @@ function inView(t){
   const [k,v]=sel.split(':'); const open=!t.completed;
   if(k==='list')return t.listId===v;
   switch(v){case 'today':return open&&t.due&&t.due<=today();case 'planned':return open&&t.due;case 'favorites':return open&&t.favorite;
-  case 'p1':return open&&t.priority===1;case 'p2':return open&&t.priority===2;case 'p3':return open&&t.priority===3;
+  case 'p1':return open&&t.priority===1;case 'p2':return open&&t.priority===2;case 'p3':return open&&t.priority===3;case 'triage':return open&&!t.priority;
   case 'all':return open;case 'completed':return t.completed}}
-const SMART=[['today','Aujourd\'hui','#4a8cff'],['favorites','Favoris','#ffcc00'],['planned','Planifié','#ff453a'],['all','Toutes','#5b5af2'],['p1','P1 · Urgente','#ff453a'],['p2','P2 · Haute','#ff9f0a'],['p3','P3 · Moyenne','#4a8cff'],['completed','Terminées','#8e8e9c']];
+const SMART=[['all','Toutes','#5b5af2'],['today','Aujourd\'hui','#4a8cff'],['favorites','Favoris','#ffcc00'],['planned','Planifié','#ff453a'],['p1','P1 · Urgente','#ff453a'],['p2','P2 · Haute','#ff9f0a'],['p3','P3 · Moyenne','#4a8cff'],['triage','À trier','#a2845e'],['completed','Terminées','#8e8e9c']];
 function nav(){
   const cnt=id=>S.tasks.filter(t=>{const o=sel;sel=id;const r=inView(t)&&!t.completed;sel=o;return r}).length;
   const b=(id,name,c,dot)=>`<button class="nav ${sel===id?'on':''}" data-id="${id}"><span class="dot" style="background:${c}"></span><span class="nm"></span><span class="n">${dot===false?'':cnt(id)||''}</span></button>`;
@@ -107,14 +107,14 @@ function render(){
   nav();
   const [k,v]=sel.split(':'); $('#title').textContent=k==='list'?(S.lists.find(l=>l.id===v)||{}).name||'':SMART.find(s=>s[0]===v)[1];
   let items=S.tasks.filter(t=>q?(t.title+t.notes).toLowerCase().includes(q):inView(t));
-  if(flt===5)items=items.filter(t=>t.favorite);else if(flt)items=items.filter(t=>t.priority===flt);
+  if(flt===5)items=items.filter(t=>t.favorite);else if(flt===4)items=items.filter(t=>!t.priority);else if(flt)items=items.filter(t=>t.priority===flt);
   items.sort((a,b)=>(a.completed-b.completed)||((a.priority||9)-(b.priority||9))||(b.favorite-a.favorite)||((a.due||'9')<(b.due||'9')?-1:1)||a.title.localeCompare(b.title));
   const late=items.filter(t=>!t.completed&&t.due&&t.due<today()).length;
   $('#sub').textContent=items.filter(t=>!t.completed).length+' tâche(s)'+(late?' · '+late+' en retard':'');
-  $('#chips').innerHTML=[[0,'Toutes','var(--accent)'],[1,'P1','var(--p1)'],[2,'P2','var(--p2)'],[3,'P3','var(--p3)'],[5,'★ Favoris','#e0a800']].map(([i,n,c])=>`<button class="chip ${flt===i?'on':''}" style="--c:${c}" data-f="${i}">${n}</button>`).join('');
+  $('#chips').innerHTML=[[0,'Toutes','var(--accent)'],[1,'P1','var(--p1)'],[2,'P2','var(--p2)'],[3,'P3','var(--p3)'],[4,'À trier','#a2845e'],[5,'★ Favoris','#e0a800']].map(([i,n,c])=>`<button class="chip ${flt===i?'on':''}" style="--c:${c}" data-f="${i}">${n}</button>`).join('');
   document.querySelectorAll('.chip').forEach(e=>e.onclick=()=>{flt=flt===+e.dataset.f?0:+e.dataset.f;render()});
   const groups=[];const open=items.filter(t=>!t.completed),done=items.filter(t=>t.completed);
-  for(const p of [1,2,3,null]){const g=open.filter(t=>(t.priority||null)===p);if(g.length)groups.push([p?`P${p} · ${PN[p]}`:'Sans priorité',PC[p],g])}
+  for(const p of (sel==='smart:all'?[null,1,2,3]:[1,2,3,null])){const g=open.filter(t=>(t.priority||null)===p);if(g.length)groups.push([p?`P${p} · ${PN[p]}`:'À trier',PC[p],g])}
   if(done.length)groups.push([v==='completed'?'':'Terminées','var(--sub)',done]);
   $('#groups').innerHTML=groups.length?'':'<div class="empty">Rien à faire ici ✨</div>';
   for(const [name,c,g] of groups){const el=document.createElement('div');el.className='group';el.style.setProperty('--c',c);

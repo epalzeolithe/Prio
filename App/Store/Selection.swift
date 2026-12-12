@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SmartList: String, CaseIterable, Identifiable, Codable {
-    case today, planned, favorites, p1, p2, p3, all, completed
+    case today, planned, favorites, p1, p2, p3, triage, all, completed
     var id: String { rawValue }
 
     var title: String {
@@ -12,6 +12,7 @@ enum SmartList: String, CaseIterable, Identifiable, Codable {
         case .p1: return "P1 · Urgente"
         case .p2: return "P2 · Haute"
         case .p3: return "P3 · Moyenne"
+        case .triage: return "À trier"
         case .all: return "Toutes"
         case .completed: return "Terminées"
         }
@@ -32,6 +33,7 @@ enum SmartList: String, CaseIterable, Identifiable, Codable {
         case .p1: return "flag.fill"
         case .p2: return "flag.fill"
         case .p3: return "flag.fill"
+        case .triage: return "questionmark.circle.fill"
         case .all: return "tray.full.fill"
         case .completed: return "checkmark.circle.fill"
         }
@@ -44,6 +46,7 @@ enum SmartList: String, CaseIterable, Identifiable, Codable {
         case .p1: return Priority.p1.color
         case .p2: return Priority.p2.color
         case .p3: return Priority.p3.color
+        case .triage: return .brown
         case .all: return .indigo
         case .completed: return .gray
         }
@@ -53,6 +56,8 @@ enum SmartList: String, CaseIterable, Identifiable, Codable {
 enum Selection: Hashable {
     case smart(SmartList)
     case list(String)
+
+    static let initial = Selection.smart(.all)
 }
 
 enum TaskSort: String, CaseIterable, Identifiable {

@@ -106,6 +106,23 @@ enum QuickAddParser {
         return r
     }
 
+    /// Ramène les tournures dictées à la syntaxe de saisie rapide :
+    /// "priorité un" → "p1", "à 15 heures 30" → "à 15h30", "dièse travail" → "#travail".
+    static func normalizeSpoken(_ input: String) -> String {
+        var s = input
+        func replace(_ pattern: String, _ template: String) {
+            s = s.replacingOccurrences(of: pattern, with: template, options: [.regularExpression, .caseInsensitive])
+        }
+        for (digit, words) in [("1", "1|une?"), ("2", "2|deux"), ("3", "3|trois")] {
+            replace(#"(?<!\S)(?:(?:en\s+)?priorité|p)\s*(?:"# + words + #")(?!\S)"#, "p" + digit)
+        }
+        replace(#"(?<!\S)(à|vers)\s+midi(?!\S)"#, "$1 12h")
+        replace(#"(?<!\S)(à|vers)\s+(\d{1,2})\s*heures?(?:\s+(\d{2}))?(?!\S)"#, "$1 $2h$3")
+        replace(#"(?<!\S)(?:dièse|hashtag)\s+(?=\S)"#, "#")
+        replace(#"(?<!\S)(?:en favori|point d['’]exclamation)(?!\S)"#, "!")
+        return s
+    }
+
     /// Construit une tâche prête à être créée.
     static func makeTask(from text: String, lists: [TodoList], defaultListID: String?, now: Date = Date()) -> TodoTask? {
         let p = parse(text, now: now)

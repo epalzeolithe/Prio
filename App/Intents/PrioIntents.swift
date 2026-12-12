@@ -58,7 +58,7 @@ struct SetPriorityIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         await QuickActions.patch(taskID: task.id, listID: task.listID, field: .priority(priority.value))
-        let said = priority.value.map { "en priorité \($0)" } ?? "sans priorité"
+        let said = priority.value.map { "en priorité \($0)" } ?? "à trier"
         return .result(dialog: "\(task.title) est maintenant \(said).")
     }
 }
@@ -97,6 +97,9 @@ struct PrioShortcuts: AppShortcutsProvider {
         AppShortcut(intent: AddTaskIntent(), phrases: [
             "Ajoute une tâche dans \(.applicationName)",
             "Nouvelle tâche dans \(.applicationName)",
+            "Ajouter une tâche dans \(.applicationName)",
+            "Ajoute une tâche à \(.applicationName)",
+            "Crée une tâche dans \(.applicationName)",
             "Add a task in \(.applicationName)",
         ], shortTitle: "Ajouter une tâche", systemImageName: "plus.circle.fill")
         AppShortcut(intent: ReadPrioritiesIntent(), phrases: [

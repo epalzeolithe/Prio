@@ -75,7 +75,7 @@ struct PrioCommands: Commands {
             Button("Supprimer") { if let t { store.delete(t) } }.keyboardShortcut(.delete).disabled(t == nil)
         }
         CommandMenu("Aller à") {
-            ForEach(Array([SmartList.today, .favorites, .p1, .p2, .p3, .planned, .all].enumerated()), id: \.element) { i, s in
+            ForEach(Array([SmartList.today, .favorites, .p1, .p2, .p3, .planned, .all, .triage].enumerated()), id: \.element) { i, s in
                 Button(s.title) { store.selection = .smart(s) }.keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: [.command, .option])
             }
         }

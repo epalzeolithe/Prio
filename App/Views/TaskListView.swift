@@ -15,13 +15,15 @@ struct TaskListView: View {
     @AppStorage("showCompleted") private var showCompleted = false
     @State private var search = ""
     @State private var filter: Filter = .all
+    @Environment(\.boardAvailable) private var boardAvailable
+    @AppStorage("board") private var board = false
 
-    enum Filter: Hashable { case all, p(Priority), favorites }
+    enum Filter: Hashable { case all, p(Priority), triage, favorites }
 
-    private var sel: Selection { store.selection ?? .smart(.today) }
+    private var sel: Selection { store.selection ?? .initial }
     private var sort: TaskSort { TaskSort(rawValue: sortRaw) ?? .smart }
     private var grouping: TaskGrouping { TaskGrouping(rawValue: groupingRaw) ?? .none }
-    private var isSmartPriority: Bool { if case .smart(let s) = sel { return [.p1, .p2, .p3].contains(s) }; return false }
+    private var isSmartPriority: Bool { if case .smart(let s) = sel { return [.p1, .p2, .p3, .triage].contains(s) }; return false }
     private var isCompletedView: Bool { sel == .smart(.completed) }
 
     private var title: String {
@@ -39,6 +41,7 @@ struct TaskListView: View {
         switch filter {
         case .all: break
         case .p(let p): items = items.filter { $0.priority == p }
+        case .triage: items = items.filter { $0.priority == nil }
         case .favorites: items = items.filter(\.isFavorite)
         }
         let q = search.trimmingCharacters(in: .whitespaces)
@@ -53,19 +56,25 @@ struct TaskListView: View {
 
     private var groups: [TaskGroup] {
         let items = filtered
-        let open = items.filter { !$0.isCompleted }
+        var open = items.filter { !$0.isCompleted }
+        // Dans « Toutes », les tâches à trier passent en tête quel que soit le groupement, pour pousser à les trier.
+        var untriaged: [TodoTask] = []
+        if sel == .smart(.all) {
+            untriaged = open.filter { $0.priority == nil }
+            open.removeAll { $0.priority == nil }
+        }
         let done = items.filter(\.isCompleted)
         var out: [TaskGroup]
         let effective = (isSmartPriority || isCompletedView) && grouping == .priority ? .none : grouping
         switch effective {
-        case .none: out = [TaskGroup(id: "all", tasks: open)]
+        case .none: out = open.isEmpty ? [] : [TaskGroup(id: "all", title: untriaged.isEmpty ? nil : "Triées", tasks: open)]
         case .priority:
             out = Priority.allCases.compactMap { p in
                 let t = open.filter { $0.priority == p }
                 return t.isEmpty ? nil : TaskGroup(id: p.label, title: "\(p.label) · \(p.name)", symbol: "flag.fill", tint: p.color, tasks: t)
             }
             let rest = open.filter { $0.priority == nil }
-            if !rest.isEmpty { out.append(TaskGroup(id: "none", title: "Sans priorité", symbol: "minus.circle", tasks: rest)) }
+            if !rest.isEmpty { out.append(TaskGroup(id: "none", title: SmartList.triage.title, symbol: SmartList.triage.symbol, tint: SmartList.triage.color, tasks: rest)) }
         case .due:
             let cal = Calendar.current, today = Date().startOfDay
             func bucket(_ t: TodoTask) -> Int {
@@ -89,6 +98,10 @@ struct TaskListView: View {
                 return t.isEmpty ? nil : TaskGroup(id: l.id, title: l.name, symbol: "list.bullet", tint: .purple, tasks: t)
             }
         }
+        if !untriaged.isEmpty {
+            out.insert(TaskGroup(id: "triage", title: SmartList.triage.title, symbol: SmartList.triage.symbol,
+                                 tint: SmartList.triage.color, tasks: untriaged), at: 0)
+        }
         if !done.isEmpty { out.append(TaskGroup(id: "done", title: isCompletedView ? nil : "Terminées", symbol: "checkmark.circle", tasks: done)) }
         return out
     }
@@ -102,6 +115,7 @@ struct TaskListView: View {
 
     var body: some View {
         let groups = groups
+        ScrollViewReader { proxy in
         List(selection: $store.selectedTaskID) {
             ForEach(groups) { g in
                 Section {
@@ -146,6 +160,8 @@ struct TaskListView: View {
         .refreshable { await store.refresh() }
         .task(id: sel) { filter = .all; if showCompleted || isCompletedView { await store.loadCompleted(for: sel) } }
         .onChange(of: showCompleted) { _, on in if on { Task { await store.loadCompleted(for: sel) } } }
+        .onChange(of: store.selectedTaskID) { _, id in if let id { withAnimation { proxy.scrollTo(id) } } }
+        }
     }
 
     private var subtitle: String {
@@ -164,6 +180,7 @@ struct TaskListView: View {
             HStack(spacing: 8) {
                 filterChip("Toutes", .all, tint: Theme.accent)
                 ForEach(Priority.allCases) { p in filterChip(p.label, .p(p), tint: p.color) }
+                filterChip(SmartList.triage.title, .triage, tint: SmartList.triage.color)
                 filterChip("Favoris", .favorites, symbol: "star.fill", tint: Theme.favorite)
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
@@ -181,6 +198,11 @@ struct TaskListView: View {
     // MARK: Barre d'outils
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        if boardAvailable && sel == .smart(.all) {
+            ToolbarItem(placement: .primaryAction) {
+                Button { board = true } label: { Label("Afficher en 4 colonnes", systemImage: "rectangle.split.3x1") }
+            }
+        }
         ToolbarItem(placement: .primaryAction) {
             Menu {
                 Picker("Trier par", selection: $sortRaw) { ForEach(TaskSort.allCases) { Text($0.label).tag($0.rawValue) } }

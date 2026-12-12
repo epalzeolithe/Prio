@@ -108,7 +108,7 @@ private struct TaskEditor: View {
         } label: {
             VStack(spacing: 3) {
                 Image(systemName: p == nil ? "minus" : "flag.fill").font(.system(size: 15, weight: .bold))
-                Text(p?.label ?? "Aucune").font(.caption.weight(.bold))
+                Text(p?.label ?? "À trier").font(.caption.weight(.bold))
             }
             .frame(maxWidth: .infinity).padding(.vertical, 9)
             .foregroundStyle(selected ? Color.white : tint)

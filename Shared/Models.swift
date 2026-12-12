@@ -92,6 +92,23 @@ struct TodoTask: Identifiable, Codable, Hashable {
     var stepsDone: Int { steps.filter(\.isChecked).count }
 }
 
+extension TodoTask {
+    /// Ordre « intelligent » : ouvertes, priorité, favoris, échéance, titre.
+    static func smartOrder(_ a: TodoTask, _ b: TodoTask) -> Bool {
+        if a.isCompleted != b.isCompleted { return !a.isCompleted }
+        let pa = a.priority?.rawValue ?? 9, pb = b.priority?.rawValue ?? 9
+        if pa != pb { return pa < pb }
+        if a.isFavorite != b.isFavorite { return a.isFavorite }
+        switch (a.due, b.due) {
+        case let (x?, y?) where x != y: return x < y
+        case (_?, nil): return true
+        case (nil, _?): return false
+        default: break
+        }
+        return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
+    }
+}
+
 // MARK: - Codec du préfixe de priorité
 
 enum TitleCodec {

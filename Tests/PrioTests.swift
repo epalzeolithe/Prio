@@ -72,3 +72,50 @@ final class QuickAddTests: XCTestCase {
         XCTAssertEqual(t?.listID, "b"); XCTAssertEqual(t?.priority, .p2); XCTAssertEqual(t?.title, "Test")
     }
 }
+
+final class P1RankingTests: XCTestCase {
+    func testOrderAndScore() {
+        let now = Date()
+        func t(_ id: String, p: Int? = 1, due: Int? = nil, fav: Bool = false) -> WidgetTask {
+            WidgetTask(id: id, listID: "l", title: id, priority: p, favorite: fav,
+                       due: due.map { now.startOfDay.adding(days: $0) }, listName: "")
+        }
+        let tasks = [t("sans"), t("sansFav", fav: true), t("demain", due: 1), t("p2", p: 2, due: -9), t("jour", due: 0), t("retard", due: -2)]
+        XCTAssertEqual(P1Ranking.urgent(tasks, now: now).map(\.id), ["retard", "jour", "demain", "sansFav", "sans"])
+        XCTAssertEqual(P1Ranking.score(tasks, now: now), 5 + 3 + 1 + 1 + 1)
+        XCTAssertEqual(P1Ranking.score([t("p2", p: 2)], now: now), 0)
+    }
+}
+
+final class SpokenInputTests: XCTestCase {
+    func testNormalizesDictation() {
+        let n = QuickAddParser.normalizeSpoken
+        XCTAssertEqual(n("Appeler Paul demain à 15 heures 30 priorité un"), "Appeler Paul demain à 15h30 p1")
+        XCTAssertEqual(n("Réunion à midi en priorité 2 dièse Travail"), "Réunion à 12h p2 #Travail")
+        XCTAssertEqual(n("Payer le loyer P 3 point d'exclamation"), "Payer le loyer p3 !")
+        XCTAssertEqual(n("Prévoir 2 heures de ménage"), "Prévoir 2 heures de ménage")
+        XCTAssertEqual(n("Revoir la priorité unique"), "Revoir la priorité unique")
+    }
+}
+
+final class TaskLinkTests: XCTestCase {
+    func testRoundTrip() {
+        let id = "AAMk=ad/b+c_d-e&f"
+        XCTAssertEqual(TaskLink.taskID(from: TaskLink.url(id)), id)
+        XCTAssertNil(TaskLink.taskID(from: URL(string: "prio://smart/p1")!))
+    }
+}
+
+final class SnapshotRefresherTests: XCTestCase {
+    func testSortsAndAppliesPendingActions() {
+        func t(_ id: String, _ p: Priority?) -> TodoTask { var x = TodoTask(id: id, listID: "l", title: id); x.priority = p; return x }
+        let s = SnapshotRefresher.snapshot(lists: [TodoList(id: "l", name: "Liste")],
+                                           tasks: [t("aucune", nil), t("p2", .p2), t("faite", .p1), t("p1", .p1)],
+                                           pending: [.complete(taskID: "faite", listID: "l"),
+                                                     .patch(taskID: "aucune", listID: "l", field: .priority(3))])
+        XCTAssertEqual(s.tasks.map(\.id), ["p1", "p2", "aucune"])
+        XCTAssertEqual(s.tasks.last?.priority, 3)
+        XCTAssertEqual(s.tasks.first?.listName, "Liste")
+        XCTAssertTrue(s.signedIn)
+    }
+}

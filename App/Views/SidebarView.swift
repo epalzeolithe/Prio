@@ -13,10 +13,10 @@ struct SidebarView: View {
     var body: some View {
         List(selection: $store.selection) {
             Section {
-                smartRow(.today); smartRow(.favorites); smartRow(.planned); smartRow(.all)
+                smartRow(.all); smartRow(.today); smartRow(.favorites); smartRow(.planned)
             }
             Section("Priorités") {
-                smartRow(.p1); smartRow(.p2); smartRow(.p3)
+                smartRow(.p1); smartRow(.p2); smartRow(.p3); smartRow(.triage)
             }
             Section("Mes listes") {
                 ForEach(store.lists) { l in

@@ -7,6 +7,7 @@ struct QuickAddBar: View {
     @State private var priority: Priority?
     @State private var favorite = false
     @FocusState private var focused: Bool
+    @StateObject private var dictation = Dictation()
 
     private var parsed: ParsedTask { QuickAddParser.parse(text) }
     private var effectivePriority: Priority? { parsed.priority ?? priority }
@@ -24,6 +25,7 @@ struct QuickAddBar: View {
                     .focused($focused)
                     .onSubmit(submit)
                     .submitLabel(.done)
+                micButton
                 optionsMenu
                 Button(action: submit) {
                     Image(systemName: "arrow.up.circle.fill").font(.system(size: 26))
@@ -39,6 +41,35 @@ struct QuickAddBar: View {
         .padding(.horizontal, 12).padding(.bottom, 8).padding(.top, 4)
         .animation(.snappy, value: showChips)
         .onChange(of: store.focusQuickAdd) { _, _ in focused = true }
+        .onDisappear { dictation.stop() }
+    }
+
+    private var micButton: some View {
+        Button(action: toggleDictation) {
+            Image(systemName: dictation.isRecording ? "stop.circle.fill" : "mic")
+                .font(.system(size: dictation.isRecording ? 22 : 17))
+                .foregroundStyle(dictation.isRecording ? Color.red : Color.secondary)
+                .symbolEffect(.pulse, isActive: dictation.isRecording)
+        }
+        .buttonStyle(.plain)
+        .keyboardShortcut("d", modifiers: [.command, .shift])
+        .help("Dicter une tâche (⇧⌘D)")
+        .accessibilityLabel(dictation.isRecording ? "Arrêter la dictée" : "Dicter une tâche")
+    }
+
+    /// La dictée complète le texte déjà saisi ; l'envoi reste manuel.
+    private func toggleDictation() {
+        if dictation.isRecording { return dictation.stop() }
+        focused = false
+        let typed = text.trimmingCharacters(in: .whitespaces)
+        Task {
+            await dictation.start { spoken in
+                let phrase = QuickAddParser.normalizeSpoken(spoken)
+                text = typed.isEmpty ? phrase : typed + " " + phrase
+            } onError: { message in
+                store.report(BackendError(message: message))
+            }
+        }
     }
 
     private var chips: some View {
@@ -80,6 +111,7 @@ struct QuickAddBar: View {
     }
 
     private func submit() {
+        dictation.stop()
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !t.isEmpty else { return }
         withAnimation(.snappy) {

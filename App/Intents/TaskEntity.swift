@@ -44,7 +44,7 @@ enum PriorityOption: String, AppEnum {
     case p1, p2, p3, none
     static var typeDisplayRepresentation = TypeDisplayRepresentation(name: "Priorité")
     static var caseDisplayRepresentations: [PriorityOption: DisplayRepresentation] = [
-        .p1: "P1 · Urgente", .p2: "P2 · Haute", .p3: "P3 · Moyenne", .none: "Aucune",
+        .p1: "P1 · Urgente", .p2: "P2 · Haute", .p3: "P3 · Moyenne", .none: "À trier",
     ]
     var value: Int? { Int(rawValue.dropFirst()) }
 }

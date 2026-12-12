@@ -84,7 +84,7 @@ struct TaskActions: View {
                     Label("\(p.label) · \(p.name)", systemImage: task.priority == p ? "checkmark" : "flag")
                 }
             }
-            if task.priority != nil { Button("Aucune priorité") { store.setPriority(task, task.priority) } }
+            if task.priority != nil { Button("Remettre à trier") { store.setPriority(task, task.priority) } }
         } label: { Label("Priorité", systemImage: "flag") }
 
         Menu {

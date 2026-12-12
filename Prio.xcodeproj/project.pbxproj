@@ -13,16 +13,21 @@
 		2872803A17D5C93ED7415E08 /* PrioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219606AEA1EB2D1AF71EBCC3 /* PrioApp.swift */; };
 		2F932DC3047750AEB44500AD /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F2C1BB03F3C658925E83C2 /* RootView.swift */; };
 		3182E5499E426F08C9A2C912 /* Auth.swift in Sources */ = {isa = PBXBuildFile; fileRef = E921EB66962DB43B17310FCA /* Auth.swift */; };
+		3769F3A35D0D440B62B0C7D9 /* SnapshotRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF01E849F1B6F25BAB28415 /* SnapshotRefresher.swift */; };
 		3BEA4EE437AF6A1AAB00A35B /* TaskStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 506C9D04D8B057CB3ED64BC8 /* TaskStore.swift */; };
+		40DD7D31321838C19E09EA5A /* OpenTaskArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A8E5EA9706D5DD7738E6B9E /* OpenTaskArea.swift */; };
 		417E57E6EDB4CE5C40F4635B /* GraphBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26DBDD42BA798719DAF945D6 /* GraphBackend.swift */; };
 		466978F4EECD35D8ABE67054 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E763C7FDCDA43D393609335 /* Models.swift */; };
 		46FB5C07AD822F0E0A984C29 /* LocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D81E7C391A0A0A073E46ED07 /* LocalServer.swift */; };
 		6A91084857DA5FB82811D2C2 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0085C36E832FF291E42F66 /* Shared.swift */; };
 		6B3EA1FAEDF15986D0E6DAEE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDBC006ADA1789C4EAFB3A65 /* Assets.xcassets */; };
+		6E8680AE995CF3EFEF8D698B /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9808FC8145CDCE4DA96CD9C /* BoardView.swift */; };
 		6F5099B71A84EC2386B91DE7 /* PrioWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		79DD994CF890E83E1B2150BC /* QuickAddParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */; };
+		7A13993D74906FFA6F9E87DE /* SnapshotRefresher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF01E849F1B6F25BAB28415 /* SnapshotRefresher.swift */; };
 		7EDC6E9BAA36D8C5D062C38A /* Backend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66EA4AB26B27CA69E614FCF0 /* Backend.swift */; };
 		8597CAC69BFECFA8FFEB34CB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B77A5D6CBD383ACE73AA1EF /* SettingsView.swift */; };
+		873B95D768C621E8C43712B4 /* Dictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CA991EDBB4E7E0EBA6242E6 /* Dictation.swift */; };
 		8B2A752CB7580E4E35BC2E03 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F4138175F31837FE5006AB /* Theme.swift */; };
 		8B4554D352A95FA612494F28 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0085C36E832FF291E42F66 /* Shared.swift */; };
 		920008B3720A35FD5D7E1BC5 /* QuickAddBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4CDBD7014A5ED1025D89305 /* QuickAddBar.swift */; };
@@ -32,9 +37,13 @@
 		A3F22881BF1ADEB4ED388C9A /* PrioIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E1FCD6991258C7126A8466 /* PrioIntents.swift */; };
 		A57AB43BDBC4A55CA113A927 /* PrioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BD338D99F2D3E6CAB06E8B6 /* PrioTests.swift */; };
 		A969041040EEB78281C90D4E /* QuickActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D3EFED1C9220FC276D4105 /* QuickActions.swift */; };
+		B9438BC53631CEBEA8F5A9D8 /* P1Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0EEF560BDBF169B004B960 /* P1Widget.swift */; };
+		BDDFA238CCE6D344ACC9970A /* OpenTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = C53A337B6A0F699964A73630 /* OpenTask.swift */; };
+		C768B93F0A3965B27663C4E0 /* OpenTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = C53A337B6A0F699964A73630 /* OpenTask.swift */; };
 		CB09F6C83E7841D581795375 /* PrioWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */; };
 		CBFA5C5A962973D734826EFC /* GraphBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26DBDD42BA798719DAF945D6 /* GraphBackend.swift */; };
 		D4F1566AD4B90AF87770308F /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C80ED56C4D28A311959D38C7 /* MenuBarView.swift */; };
+		D6D006308E4AE1C6917A028F /* PadListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711F00C2E63AB0F6057B6BA8 /* PadListView.swift */; };
 		E0D20AA85C73F40504563356 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E763C7FDCDA43D393609335 /* Models.swift */; };
 		E3009EDCFD422DDE1D498B8F /* TaskEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 486B1BEDC910B7A05C7E259C /* TaskEntity.swift */; };
 		E3544D6FC6F128AB282F66CB /* WebUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DEA695DF18DFB1CB3C924D1 /* WebUI.swift */; };
@@ -87,6 +96,7 @@
 		219606AEA1EB2D1AF71EBCC3 /* PrioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioApp.swift; sourceTree = "<group>"; };
 		22FA034F6C6529B31C6638F6 /* ServerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettings.swift; sourceTree = "<group>"; };
 		26DBDD42BA798719DAF945D6 /* GraphBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphBackend.swift; sourceTree = "<group>"; };
+		2CA991EDBB4E7E0EBA6242E6 /* Dictation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dictation.swift; sourceTree = "<group>"; };
 		37961E83F4E4AA2F7BFA2E34 /* PrioWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrioWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B77A5D6CBD383ACE73AA1EF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		47B29934BBE9431331AC5578 /* Selection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Selection.swift; sourceTree = "<group>"; };
@@ -97,20 +107,26 @@
 		5F0085C36E832FF291E42F66 /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
 		66EA4AB26B27CA69E614FCF0 /* Backend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backend.swift; sourceTree = "<group>"; };
 		68A74A7B528E1AAC5EE37A30 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		711F00C2E63AB0F6057B6BA8 /* PadListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadListView.swift; sourceTree = "<group>"; };
 		79F4138175F31837FE5006AB /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		7A8E5EA9706D5DD7738E6B9E /* OpenTaskArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenTaskArea.swift; sourceTree = "<group>"; };
 		85E1FCD6991258C7126A8466 /* PrioIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioIntents.swift; sourceTree = "<group>"; };
 		89D3EFED1C9220FC276D4105 /* QuickActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActions.swift; sourceTree = "<group>"; };
 		8BD338D99F2D3E6CAB06E8B6 /* PrioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioTests.swift; sourceTree = "<group>"; };
+		8BF01E849F1B6F25BAB28415 /* SnapshotRefresher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotRefresher.swift; sourceTree = "<group>"; };
 		9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrioWidgets.swift; sourceTree = "<group>"; };
 		A553206922CADAF9E2A1B30F /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		AD0EEF560BDBF169B004B960 /* P1Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = P1Widget.swift; sourceTree = "<group>"; };
 		B544B2929879177FA886293A /* TaskDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailView.swift; sourceTree = "<group>"; };
 		B9E29E00DF7D0289AD0562AF /* DemoBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoBackend.swift; sourceTree = "<group>"; };
 		C4CDBD7014A5ED1025D89305 /* QuickAddBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddBar.swift; sourceTree = "<group>"; };
+		C53A337B6A0F699964A73630 /* OpenTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenTask.swift; sourceTree = "<group>"; };
 		C80ED56C4D28A311959D38C7 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		CDBC006ADA1789C4EAFB3A65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CDF149E543540996B7AA7A60 /* WebSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSignIn.swift; sourceTree = "<group>"; };
 		D81E7C391A0A0A073E46ED07 /* LocalServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServer.swift; sourceTree = "<group>"; };
 		D90B7886A0B4C5D9D9F02E4B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		D9808FC8145CDCE4DA96CD9C /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
 		D9C8A9B810CCDF5C081C2727 /* PrioTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PrioTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E921EB66962DB43B17310FCA /* Auth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Auth.swift; sourceTree = "<group>"; };
 		F2413D5527EBE888FA62077E /* TaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRow.swift; sourceTree = "<group>"; };
@@ -140,6 +156,9 @@
 		2455585F6287F00EECC1B9F1 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				7A8E5EA9706D5DD7738E6B9E /* OpenTaskArea.swift */,
+				AD0EEF560BDBF169B004B960 /* P1Widget.swift */,
+				711F00C2E63AB0F6057B6BA8 /* PadListView.swift */,
 				9F7753D9E85DDAF0802EB014 /* PrioWidgets.swift */,
 			);
 			path = Widgets;
@@ -161,9 +180,11 @@
 				66EA4AB26B27CA69E614FCF0 /* Backend.swift */,
 				26DBDD42BA798719DAF945D6 /* GraphBackend.swift */,
 				4E763C7FDCDA43D393609335 /* Models.swift */,
+				C53A337B6A0F699964A73630 /* OpenTask.swift */,
 				89D3EFED1C9220FC276D4105 /* QuickActions.swift */,
 				FFFC152CAEB83F4236DF5F8A /* QuickAddParser.swift */,
 				5F0085C36E832FF291E42F66 /* Shared.swift */,
+				8BF01E849F1B6F25BAB28415 /* SnapshotRefresher.swift */,
 				79F4138175F31837FE5006AB /* Theme.swift */,
 			);
 			path = Shared;
@@ -172,6 +193,7 @@
 		8C71D503BA1E54C6928C1ADE /* Store */ = {
 			isa = PBXGroup;
 			children = (
+				2CA991EDBB4E7E0EBA6242E6 /* Dictation.swift */,
 				47B29934BBE9431331AC5578 /* Selection.swift */,
 				506C9D04D8B057CB3ED64BC8 /* TaskStore.swift */,
 				CDF149E543540996B7AA7A60 /* WebSignIn.swift */,
@@ -190,6 +212,7 @@
 		AD66C6E5A09DAB1169579E3C /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				D9808FC8145CDCE4DA96CD9C /* BoardView.swift */,
 				1705E34D08182F1DC1868372 /* Components.swift */,
 				C80ED56C4D28A311959D38C7 /* MenuBarView.swift */,
 				D90B7886A0B4C5D9D9F02E4B /* OnboardingView.swift */,
@@ -330,11 +353,11 @@
 				};
 			};
 			buildConfigurationList = 5D1826472A85F931A7A9CB32 /* Build configuration list for PBXProject "Prio" */;
-			developmentRegion = en;
+			developmentRegion = fr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
-				en,
+				fr,
 			);
 			mainGroup = 10F7BCA93623A52C8F7365EC;
 			minimizedProjectReferenceProxies = 1;
@@ -409,13 +432,16 @@
 			files = (
 				3182E5499E426F08C9A2C912 /* Auth.swift in Sources */,
 				F1675DE7F28F83301D73E005 /* Backend.swift in Sources */,
+				6E8680AE995CF3EFEF8D698B /* BoardView.swift in Sources */,
 				EE12920D117614C30F75EBA3 /* Components.swift in Sources */,
 				1385891254F29BE8B95BF9F7 /* DemoBackend.swift in Sources */,
+				873B95D768C621E8C43712B4 /* Dictation.swift in Sources */,
 				CBFA5C5A962973D734826EFC /* GraphBackend.swift in Sources */,
 				46FB5C07AD822F0E0A984C29 /* LocalServer.swift in Sources */,
 				D4F1566AD4B90AF87770308F /* MenuBarView.swift in Sources */,
 				466978F4EECD35D8ABE67054 /* Models.swift in Sources */,
 				EC790D6EBF83AEC319EE6B09 /* OnboardingView.swift in Sources */,
+				C768B93F0A3965B27663C4E0 /* OpenTask.swift in Sources */,
 				2872803A17D5C93ED7415E08 /* PrioApp.swift in Sources */,
 				A3F22881BF1ADEB4ED388C9A /* PrioIntents.swift in Sources */,
 				A969041040EEB78281C90D4E /* QuickActions.swift in Sources */,
@@ -427,6 +453,7 @@
 				8597CAC69BFECFA8FFEB34CB /* SettingsView.swift in Sources */,
 				6A91084857DA5FB82811D2C2 /* Shared.swift in Sources */,
 				FB3586A2EF0E30716C1ECA7D /* SidebarView.swift in Sources */,
+				3769F3A35D0D440B62B0C7D9 /* SnapshotRefresher.swift in Sources */,
 				1CA32C600EDC1A8AA125E62F /* TaskDetailView.swift in Sources */,
 				E3009EDCFD422DDE1D498B8F /* TaskEntity.swift in Sources */,
 				F6E5793FD24F06DEDB51A1FE /* TaskListView.swift in Sources */,
@@ -446,10 +473,15 @@
 				7EDC6E9BAA36D8C5D062C38A /* Backend.swift in Sources */,
 				417E57E6EDB4CE5C40F4635B /* GraphBackend.swift in Sources */,
 				E0D20AA85C73F40504563356 /* Models.swift in Sources */,
+				BDDFA238CCE6D344ACC9970A /* OpenTask.swift in Sources */,
+				40DD7D31321838C19E09EA5A /* OpenTaskArea.swift in Sources */,
+				B9438BC53631CEBEA8F5A9D8 /* P1Widget.swift in Sources */,
+				D6D006308E4AE1C6917A028F /* PadListView.swift in Sources */,
 				CB09F6C83E7841D581795375 /* PrioWidgets.swift in Sources */,
 				EE0CF20069A72B8271CEB7E3 /* QuickActions.swift in Sources */,
 				79DD994CF890E83E1B2150BC /* QuickAddParser.swift in Sources */,
 				8B4554D352A95FA612494F28 /* Shared.swift in Sources */,
+				7A13993D74906FFA6F9E87DE /* SnapshotRefresher.swift in Sources */,
 				8B2A752CB7580E4E35BC2E03 /* Theme.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

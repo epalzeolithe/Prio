@@ -56,7 +56,12 @@ enum QuickActions {
             let backend = GraphBackend()
             if let lists = try? await backend.fetchLists().filter({ !$0.isSystem }),
                let task = QuickAddParser.makeTask(from: text, lists: lists, defaultListID: nil),
-               (try? await backend.create(task)) != nil {
+               let created = try? await backend.create(task) {
+                var snap = SnapshotStore.load()
+                snap.tasks.append(WidgetTask(id: created.id, listID: created.listID, title: created.title,
+                                             priority: created.priority?.rawValue, favorite: created.isFavorite,
+                                             due: created.due, listName: lists.first { $0.id == created.listID }?.name ?? ""))
+                SnapshotStore.save(snap)
                 WidgetCenter.shared.reloadAllTimelines()
                 return true
             }

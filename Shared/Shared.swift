@@ -66,6 +66,37 @@ enum SnapshotStore {
     }
 }
 
+// MARK: - Classement des P1
+
+enum P1Ranking {
+    static func isOverdue(_ t: WidgetTask, now: Date) -> Bool { t.due.map { $0 < now.startOfDay } ?? false }
+
+    /// Les P1 seules : en retard, puis du jour, puis à venir, puis sans date. Favoris d'abord à égalité.
+    static func urgent(_ tasks: [WidgetTask], now: Date) -> [WidgetTask] {
+        let endOfToday = now.startOfDay.adding(days: 1)
+        func rank(_ t: WidgetTask) -> Int {
+            guard let due = t.due else { return 3 }
+            return isOverdue(t, now: now) ? 0 : (due < endOfToday ? 1 : 2)
+        }
+        return tasks.filter { $0.priority == 1 }.sorted { a, b in
+            if rank(a) != rank(b) { return rank(a) < rank(b) }
+            let x = a.due ?? .distantFuture, y = b.due ?? .distantFuture
+            if x != y { return x < y }
+            if a.favorite != b.favorite { return a.favorite }
+            return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
+        }
+    }
+
+    /// Pertinence pour la pile intelligente : retards > échéances du jour > simple présence.
+    static func score(_ tasks: [WidgetTask], now: Date) -> Float {
+        let endOfToday = now.startOfDay.adding(days: 1)
+        return tasks.filter { $0.priority == 1 }.reduce(0) { total, t in
+            let today = t.due.map { $0 < endOfToday } ?? false
+            return total + (isOverdue(t, now: now) ? 5 : (today ? 3 : 1))
+        }
+    }
+}
+
 // MARK: - File d'actions en attente (widgets, Siri, CarPlay)
 
 /// Actions déclenchées hors de l'app (widget, Siri) : exécutées tout de suite si possible,

@@ -14,7 +14,7 @@ final class TaskStore: ObservableObject {
     @Published var lastSync: Date?
     @Published var banner: String?
 
-    @Published var selection: Selection? = .smart(.today)
+    @Published var selection: Selection? = .initial
     @Published var selectedTaskID: String?
     @Published var focusQuickAdd = 0          // incrémenté pour demander le focus
 
@@ -71,7 +71,7 @@ final class TaskStore: ObservableObject {
         mode = .demo
         resetData()
         configureBackend()
-        selection = .smart(.today)
+        selection = .initial
         await refresh()
     }
 
@@ -80,7 +80,7 @@ final class TaskStore: ObservableObject {
         resetData()
         self.accountName = accountName
         configureBackend()
-        selection = .smart(.today)
+        selection = .initial
         await refresh()
     }
 
@@ -125,7 +125,7 @@ final class TaskStore: ObservableObject {
             lists = fetchedLists
             tasks = fetched + keptCompleted + locals
             lastSync = Date()
-            if case .list(let id)? = selection, !ids.contains(id) { selection = .smart(.today) }
+            if case .list(let id)? = selection, !ids.contains(id) { selection = .initial }
             for l in fetchedLists where loadedCompleted.contains(l.id) { await loadCompleted(listID: l.id, force: true) }
             saveCache(); publishSnapshot()
         } catch {
@@ -166,6 +166,7 @@ final class TaskStore: ObservableObject {
             case .complete(let id, _):
                 if let t = tasks.first(where: { $0.id == id }), !t.isCompleted { setCompleted(t, true) }
             case .create(let text):
+                if lists.isEmpty { continue }      // gardée pour la prochaine actualisation
                 add(text: text)
             case .patch(let id, _, let field):
                 mutate(id) {
@@ -198,6 +199,7 @@ final class TaskStore: ObservableObject {
             case .p1: return tasks.filter { !$0.isCompleted && $0.priority == .p1 }
             case .p2: return tasks.filter { !$0.isCompleted && $0.priority == .p2 }
             case .p3: return tasks.filter { !$0.isCompleted && $0.priority == .p3 }
+            case .triage: return tasks.filter { !$0.isCompleted && $0.priority == nil }
             case .all: return tasks.filter { !$0.isCompleted }
             case .completed: return tasks.filter(\.isCompleted)
             }
@@ -214,19 +216,7 @@ final class TaskStore: ObservableObject {
     var overdueCount: Int { tasks.filter(\.isOverdue).count }
 
     static func sort(_ a: TodoTask, _ b: TodoTask, by mode: TaskSort) -> Bool {
-        func smart() -> Bool {
-            if a.isCompleted != b.isCompleted { return !a.isCompleted }
-            let pa = a.priority?.rawValue ?? 9, pb = b.priority?.rawValue ?? 9
-            if pa != pb { return pa < pb }
-            if a.isFavorite != b.isFavorite { return a.isFavorite }
-            switch (a.due, b.due) {
-            case let (x?, y?) where x != y: return x < y
-            case (_?, nil): return true
-            case (nil, _?): return false
-            default: break
-            }
-            return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
-        }
+        func smart() -> Bool { TodoTask.smartOrder(a, b) }
         switch mode {
         case .smart: return smart()
         case .due:
@@ -241,6 +231,19 @@ final class TaskStore: ObservableObject {
             return pa != pb ? pa < pb : smart()
         case .title: return a.title.localizedCaseInsensitiveCompare(b.title) == .orderedAscending
         case .created: return (a.createdAt ?? .distantPast) > (b.createdAt ?? .distantPast)
+        }
+    }
+
+    /// Ouvre l'app sur une tâche (touchée dans un widget) : vue « Toutes » et tâche sélectionnée.
+    func open(taskID: String) {
+        Task {
+            // Au lancement à froid, le cache n'est pas encore chargé.
+            for _ in 0..<20 where task(taskID) == nil { try? await Task.sleep(for: .milliseconds(250)) }
+            guard task(taskID) != nil else { return }
+            selection = .smart(.all)
+            // Le changement de vue efface la sélection : on la pose ensuite.
+            try? await Task.sleep(for: .milliseconds(300))
+            selectedTaskID = taskID
         }
     }
 
@@ -403,7 +406,7 @@ final class TaskStore: ObservableObject {
     func delete(_ list: TodoList) {
         lists.removeAll { $0.id == list.id }
         tasks.removeAll { $0.listID == list.id }
-        if selection == .list(list.id) { selection = .smart(.today) }
+        if selection == .list(list.id) { selection = .initial }
         saveCache(); publishSnapshot()
         enqueue { [self] in
             guard let backend else { return }

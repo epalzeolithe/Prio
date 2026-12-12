@@ -43,6 +43,10 @@
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Prio partage vos tâches sur votre réseau local lorsque le serveur est activé.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Prio utilise le micro pour dicter vos tâches.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Prio transcrit votre voix pour créer des tâches.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
