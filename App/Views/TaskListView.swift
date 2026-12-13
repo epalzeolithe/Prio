@@ -152,9 +152,19 @@ struct TaskListView: View {
         .scrollContentBackground(.hidden)
         .animation(.snappy, value: filtered)
         .navigationTitle(title)
+        #if os(iOS)
+        // Un grand titre s'étire quand on tire la liste vers le bas et pousse la recherche : titre compact sur iPhone.
+        .navigationBarTitleDisplayMode(TopSearch.isPhone ? .inline : .automatic)
+        #endif
         .navigationSubtitle(subtitle)
-        .searchable(text: $search, prompt: "Rechercher dans toutes les tâches")
-        .safeAreaInset(edge: .top, spacing: 0) { if showsFilter { filterBar } }
+        .modifier(TopSearch(text: $search))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            VStack(spacing: 0) {
+                if TopSearch.isPhone { phoneSearchField }
+                if showsFilter { filterBar }
+            }
+            .background(.bar)
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) { if !isCompletedView { QuickAddBar() } }
         .toolbar { toolbar }
         .refreshable { await store.refresh() }
@@ -172,6 +182,24 @@ struct TaskListView: View {
     }
 
     private var showsFilter: Bool { !isCompletedView && !isSmartPriority && sel != .smart(.favorites) }
+
+    // MARK: Recherche (iPhone)
+
+    /// Champ fixe en haut : la recherche système d'iOS 26 se déplace et laisse un vide au-dessus de la liste.
+    private var phoneSearchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+            TextField("Rechercher dans toutes les tâches", text: $search)
+                .textFieldStyle(.plain).submitLabel(.search)
+                .autocorrectionDisabled()
+            if !search.isEmpty {
+                Button { search = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }.buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(.quaternary.opacity(0.6), in: Capsule())
+        .padding(.horizontal, 16).padding(.top, 6).padding(.bottom, 4)
+    }
 
     // MARK: Filtre rapide
 
@@ -240,5 +268,21 @@ struct TaskListView: View {
     private func cyclePriority(_ t: TodoTask) {
         let n = next(t.priority)
         store.mutate(t.id) { $0.priority = n }
+    }
+}
+
+/// Recherche système (iPad, Mac). Sur iPhone, le champ est intégré à la barre du haut (voir `phoneSearchField`).
+private struct TopSearch: ViewModifier {
+    @Binding var text: String
+    static var isPhone: Bool {
+        #if os(iOS)
+        UIDevice.current.userInterfaceIdiom == .phone
+        #else
+        false
+        #endif
+    }
+
+    func body(content: Content) -> some View {
+        if Self.isPhone { content } else { content.searchable(text: $text, prompt: "Rechercher dans toutes les tâches") }
     }
 }
