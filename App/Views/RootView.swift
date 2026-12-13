@@ -8,12 +8,12 @@ struct RootView: View {
     @State private var height: CGFloat = 0
     @AppStorage("board") private var board = false
 
-    /// Tableau à 4 colonnes : réservé à l'iPad en paysage (en portrait, on revient à la liste).
+    /// Tableau en colonnes : Mac, ou iPad en paysage (en portrait, on revient à la liste).
     private var boardAvailable: Bool {
         #if os(iOS)
         UIDevice.current.userInterfaceIdiom == .pad && width >= 1000 && width > height
         #else
-        false
+        width >= 900
         #endif
     }
 

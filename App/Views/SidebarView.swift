@@ -79,6 +79,7 @@ struct SidebarView: View {
             }
             Spacer()
             if store.isLoading { ProgressView().controlSize(.small) }
+            else { Text("Build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?")").font(.caption2.monospacedDigit()).foregroundStyle(.tertiary) }
         }
         .padding(.horizontal, 14).padding(.vertical, 8)
         .background(.bar)

@@ -1,11 +1,11 @@
 import SwiftUI
 
 extension EnvironmentValues {
-    /// Vrai quand l'écran permet le tableau à 4 colonnes (iPad en paysage).
+    /// Vrai quand l'écran permet le tableau en colonnes (Mac, iPad en paysage).
     @Entry var boardAvailable = false
 }
 
-/// Toutes les tâches ouvertes en 4 colonnes ; glisser une carte d'une colonne à l'autre change sa priorité.
+/// Toutes les tâches ouvertes en colonnes (3 ou 4, selon qu'il reste des tâches à trier) ; glisser une carte d'une colonne à l'autre change sa priorité.
 struct BoardView: View {
     @EnvironmentObject var store: TaskStore
     @AppStorage("board") private var board = false
@@ -43,6 +43,9 @@ struct BoardView: View {
                         .toolbar { ToolbarItem(placement: .confirmationAction) { Button("OK") { store.selectedTaskID = nil } } }
                 }
             }
+            #if os(macOS)
+            .frame(minWidth: 440, minHeight: 560)
+            #endif
         }
     }
 

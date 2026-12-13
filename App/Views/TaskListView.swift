@@ -200,7 +200,7 @@ struct TaskListView: View {
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if boardAvailable && sel == .smart(.all) {
             ToolbarItem(placement: .primaryAction) {
-                Button { board = true } label: { Label("Afficher en 4 colonnes", systemImage: "rectangle.split.3x1") }
+                Button { board = true } label: { Label("Afficher en colonnes", systemImage: "rectangle.split.3x1") }
             }
         }
         ToolbarItem(placement: .primaryAction) {
