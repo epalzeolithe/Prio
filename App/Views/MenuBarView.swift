@@ -49,7 +49,10 @@ struct MenuBarView: View {
                 }
             }
             HStack {
-                Button("Ouvrir Prio") { NSApp.activate(ignoringOtherApps: true); NSApp.windows.first?.makeKeyAndOrderFront(nil) }
+                Button("Ouvrir Prio") {
+                    NSApp.activate(ignoringOtherApps: true)
+                    if let w = NSApp.windows.first(where: { $0.canBecomeMain }) { w.makeKeyAndOrderFront(nil) } else { openWindow(id: "main") }
+                }
                 Spacer()
                 Button("Quitter") { NSApp.terminate(nil) }
             }

@@ -17,11 +17,9 @@ struct TaskRow: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     if let p = task.priority { PriorityBadge(priority: p) }
-                    Text(task.title.isEmpty ? "Sans titre" : task.title)
-                        .font(.body.weight(task.priority == .p1 ? .semibold : .regular))
+                    InlineTitle(task: task, font: .body.weight(task.priority == .p1 ? .semibold : .regular))
                         .strikethrough(task.isCompleted)
                         .foregroundStyle(task.isCompleted ? .secondary : .primary)
-                        .lineLimit(3)
                 }
                 meta
             }
@@ -37,11 +35,18 @@ struct TaskRow: View {
         }
         .padding(.vertical, 3)
         .contentShape(Rectangle())
+        .onTapGesture(count: 2) { store.editingTitleID = task.id }
         .opacity(task.isLocalOnly ? 0.75 : 1)
     }
 
+    /// Nom de la liste, sauf pour la liste par défaut (« Tâches ») : toujours la même, il n'apprend rien.
+    private var listName: String? {
+        guard showList, let l = store.list(task.listID), !l.isDefault else { return nil }
+        return l.name
+    }
+
     @ViewBuilder private var meta: some View {
-        let hasMeta = task.due != nil || task.recurrence != nil || !task.steps.isEmpty || !task.notes.isEmpty || showList
+        let hasMeta = task.due != nil || task.recurrence != nil || !task.steps.isEmpty || !task.notes.isEmpty || listName != nil
         if hasMeta {
             HStack(spacing: 10) {
                 if let due = task.due {
@@ -51,7 +56,7 @@ struct TaskRow: View {
                 if task.recurrence != nil { Image(systemName: "repeat") }
                 if !task.steps.isEmpty { Label("\(task.stepsDone)/\(task.steps.count)", systemImage: "checklist") }
                 if !task.notes.isEmpty { Image(systemName: "note.text") }
-                if showList, let l = store.list(task.listID) { Label(l.name, systemImage: "list.bullet") }
+                if let name = listName { Label(name, systemImage: "list.bullet") }
             }
             .font(.caption)
             .labelStyle(.titleAndIcon)
@@ -72,6 +77,7 @@ struct TaskActions: View {
     let task: TodoTask
 
     var body: some View {
+        Button { store.editingTitleID = task.id } label: { Label("Renommer", systemImage: "pencil") }
         Button { store.toggleCompleted(task) } label: {
             Label(task.isCompleted ? "Marquer non terminée" : "Terminer", systemImage: task.isCompleted ? "arrow.uturn.backward.circle" : "checkmark.circle")
         }

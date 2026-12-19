@@ -1,7 +1,17 @@
 import SwiftUI
 
+#if os(macOS)
+/// Le bouton rouge (fermeture de la fenêtre) quitte l'app, comme on l'attend d'une app à fenêtre unique.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+#endif
+
 @main
 struct PrioApp: App {
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    #endif
     @StateObject private var store = TaskStore()
     #if os(macOS)
     @StateObject private var server = LocalServer()
@@ -22,7 +32,7 @@ struct PrioApp: App {
     }
 
     private var mainWindow: some Scene {
-        WindowGroup {
+        WindowGroup(id: "main") {
             Group {
                 #if os(macOS)
                 RootView().environmentObject(server)

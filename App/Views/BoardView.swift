@@ -86,7 +86,7 @@ struct BoardView: View {
             Button { withAnimation(.snappy) { store.toggleCompleted(t) } } label: { CheckCircle(done: t.isCompleted, tint: tint) }
                 .buttonStyle(.plain)
             VStack(alignment: .leading, spacing: 4) {
-                Text(t.title.isEmpty ? "Sans titre" : t.title).font(.callout).lineLimit(3)
+                InlineTitle(task: t, font: .callout)
                 if let d = t.due {
                     Text(Theme.dueText(d)).font(.caption).foregroundStyle(t.isOverdue ? Color.red : Color.secondary)
                 }
@@ -97,8 +97,11 @@ struct BoardView: View {
         .padding(10)
         .background(.background, in: RoundedRectangle(cornerRadius: 12))
         .contentShape(.dragPreview, RoundedRectangle(cornerRadius: 12))
-        .onTapGesture { store.selectedTaskID = t.id }
-        .contextMenu { TaskActions(task: t) }
+        .onTapGesture(count: 2) { store.editingTitleID = t.id }
+        .contextMenu {
+            Button { store.selectedTaskID = t.id } label: { Label("Détails…", systemImage: "info.circle") }
+            TaskActions(task: t)
+        }
         .draggable(t.id)
     }
 }

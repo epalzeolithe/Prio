@@ -16,6 +16,7 @@ final class TaskStore: ObservableObject {
 
     @Published var selection: Selection? = .initial
     @Published var selectedTaskID: String?
+    @Published var editingTitleID: String?    // tâche dont le titre est en cours d'édition dans la liste
     @Published var focusQuickAdd = 0          // incrémenté pour demander le focus
 
     private var backend: TodoBackend?

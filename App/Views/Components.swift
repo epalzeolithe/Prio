@@ -90,3 +90,69 @@ struct AppLogo: View {
         .shadow(color: Theme.accent.opacity(0.35), radius: size * 0.15, y: size * 0.07)
     }
 }
+
+// MARK: - Titre modifiable sur place
+
+/// Affiche le titre d'une tâche ; double-clic (ou « Renommer ») le transforme en champ de saisie, sans ouvrir de fenêtre.
+struct InlineTitle: View {
+    @EnvironmentObject var store: TaskStore
+    let task: TodoTask
+    var font: Font = .body
+    var lineLimit = 3
+    @State private var text = ""
+    @FocusState private var focused: Bool
+    #if os(macOS)
+    @State private var monitor: Any?
+    #endif
+
+    private var editing: Bool { store.editingTitleID == task.id }
+
+    var body: some View {
+        Group {
+            if editing {
+                TextField("Titre", text: $text, axis: .vertical)
+                    .textFieldStyle(.plain)
+                    .focused($focused)
+                    .lineLimit(1...lineLimit)
+                    .onSubmit { finish(save: true) }
+                    .onChange(of: focused) { _, on in if !on && editing { finish(save: true) } }
+                    #if os(macOS)
+                    .onExitCommand { finish(save: false) }
+                    #endif
+                    .onAppear { text = task.title; focused = true; watchOutsideClicks() }
+                    .onDisappear { unwatchOutsideClicks() }
+            } else {
+                Text(task.title.isEmpty ? "Sans titre" : task.title)
+                    .lineLimit(lineLimit)
+            }
+        }
+        .font(font)
+    }
+
+    /// Sur Mac, un clic sur une zone non focalisable ne retire pas le focus du champ : on l'intercepte pour quitter l'édition.
+    private func watchOutsideClicks() {
+        #if os(macOS)
+        unwatchOutsideClicks()
+        monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { event in
+            let hit = event.window?.contentView?.hitTest(event.locationInWindow)
+            if !(hit is NSTextView) && !(hit is NSTextField) { DispatchQueue.main.async { finish(save: true) } }
+            return event
+        }
+        #endif
+    }
+
+    private func unwatchOutsideClicks() {
+        #if os(macOS)
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+        #endif
+    }
+
+    private func finish(save: Bool) {
+        guard editing else { return }
+        unwatchOutsideClicks()
+        store.editingTitleID = nil
+        let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if save, !t.isEmpty, t != task.title { store.mutate(task.id) { $0.title = t } }
+    }
+}
